@@ -1,0 +1,60 @@
+const menuToggle = document.getElementById('menu-toggle');
+const nav = document.querySelector('.nav-menu');
+
+const closeNavMenu = () => {
+  if (nav.classList.contains('active')) {
+    nav.classList.remove('active');
+  }
+};
+
+if (menuToggle && nav) {
+  menuToggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    nav.classList.toggle('active');
+  });
+
+  const navLinks = nav.querySelectorAll('a');
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      closeNavMenu();
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target) && event.target !== menuToggle) {
+      closeNavMenu();
+    }
+  });
+}
+
+//Scroll animation for "Why Us" and "restore" sections
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const children = entry.target.querySelectorAll('.whyUs-child, .restore-container img');
+    if (entry.isIntersecting) {
+      children.forEach((child, index) => {
+        setTimeout(() => {
+          child.classList.add('animate');
+        }, index * 150);
+      });
+    } else {
+      children.forEach(child => {
+        child.classList.remove('animate');
+      });
+    }
+  });
+}, observerOptions);
+
+const whyUsSection = document.querySelector('.whyUs');
+const restoreSection = document.querySelector('.restore');
+if (whyUsSection) {
+  observer.observe(whyUsSection);
+}
+if (restoreSection) {
+  observer.observe(restoreSection);
+}
